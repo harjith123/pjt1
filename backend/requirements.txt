@@ -1,0 +1,15 @@
+flask
+flask-socketio
+opencv-python
+mediapipe
+fer
+ultralytics
+numpy
+pandas
+torch
+torchvision
+scikit-learn
+pillow
+moviepy==1.0.3
+tensorflow==2.16.2
+pywin32

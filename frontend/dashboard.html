@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Twin Dashboard</title>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script defer src="dashboard.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <header> Real-Time Digital Twin Dashboard</header>
+
+  <main>
+    <!-- Browser Interaction Metrics -->
+    <div class="card">
+      <h3>Focus</h3>
+      <div class="value" id="focus">-</div>
+    </div>
+    <div class="card">
+      <h3>Scroll Depth</h3>
+      <div class="value" id="scroll">-</div>
+    </div>
+    <div class="card">
+      <h3>Mouse Activity</h3>
+      <div class="value" id="mouse">-</div>
+    </div>
+    <div class="card">
+      <h3>Engagement</h3>
+      <div class="value" id="engagement">-</div>
+    </div>
+
+    <!-- Camera Metrics -->
+    <div class="card" id="attention-box">
+      <h3>Attention Index</h3>
+      <div class="value" id="attention">-</div>
+    </div>
+    <div class="card">
+      <h3>Gaze Score</h3>
+      <div class="value" id="gaze">-</div>
+    </div>
+    <div class="card">
+      <h3>Posture</h3>
+      <div class="value" id="posture">-</div>
+    </div>
+    <div class="card">
+      <h3>Distraction</h3>
+      <div class="value" id="distracted">-</div>
+    </div>
+
+    <!-- Cognitive Twin Metrics -->
+    <div class="card">
+      <h3>Fatigue</h3>
+      <div class="value" id="fatigue">-</div>
+    </div>
+    <div class="card">
+      <h3>Cognitive Load</h3>
+      <div class="value" id="cognitive_load">-</div>
+    </div>
+    <div class="card">
+      <h3>Status</h3>
+      <div class="value" id="status">-</div>
+    </div>
+  </main>
+
+  <footer>© 2025 Digital Twin of Attention | Developed by Roshan</footer>
+</body>
+</html>

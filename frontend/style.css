@@ -1,0 +1,181 @@
+/* ===========================================
+   Digital Twin Dashboard - Dark Neon Theme
+   Author: Roshan | 2025
+=========================================== */
+
+:root {
+  --bg-dark: #0f172a;
+  --bg-card: #1e293b;
+  --accent-blue: #38bdf8;
+  --accent-green: #4ade80;
+  --accent-purple: #818cf8;
+  --accent-pink: #f472b6;
+  --text-light: #e2e8f0;
+  --text-muted: #94a3b8;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #0a0f1f 0%, #0f172a 100%);
+  color: var(--text-light);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* === Animated background overlay === */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(56, 189, 248, 0.06),
+    rgba(129, 140, 248, 0.06),
+    rgba(244, 114, 182, 0.05)
+  );
+  background-size: 400% 400%;
+  animation: gradientFlow 20s ease infinite;
+  z-index: -1;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+header {
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  color: #fff;
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 1.8rem;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.05),
+    rgba(129, 140, 248, 0.05)
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+.card h3 {
+  margin-top: 0;
+  font-size: 1rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.value {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-top: 8px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#attention-box {
+  border: 1.5px solid rgba(129, 140, 248, 0.4);
+  border-radius: 14px;
+  text-align: center;
+  background: rgba(129, 140, 248, 0.05);
+  transition: opacity 0.3s, border-color 0.3s;
+}
+
+#status {
+  font-weight: bold;
+  font-size: 1.3rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ======= Status color badges ======= */
+/* ======= Status color badges (high-contrast glow) ======= */
+.good {
+  background: rgba(74, 222, 128, 0.25);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(74, 222, 128, 0.6);
+  border: 1px solid rgba(74, 222, 128, 0.6);
+  text-shadow: 0 0 6px rgba(74, 222, 128, 0.8);
+}
+
+.warn {
+  background: rgba(250, 204, 21, 0.25);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(250, 204, 21, 0.6);
+  border: 1px solid rgba(250, 204, 21, 0.6);
+  text-shadow: 0 0 6px rgba(250, 204, 21, 0.8);
+}
+
+.bad {
+  background: rgba(239, 68, 68, 0.25);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+  border: 1px solid rgba(239, 68, 68, 0.6);
+  text-shadow: 0 0 6px rgba(239, 68, 68, 0.8);
+}
+
+
+/* ======= Floating glow animation ======= */
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 10px currentColor; }
+  50% { box-shadow: 0 0 25px currentColor; }
+  100% { box-shadow: 0 0 10px currentColor; }
+}
+
+
+#status.bad,
+#status.warn {
+  animation: glowPulse 2s infinite;
+}
